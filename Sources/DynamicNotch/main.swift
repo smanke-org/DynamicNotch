@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.followWindows()
         signal(SIGPIPE, SIG_IGN)
 
         let mainMenu = AppPresence.mainMenu(appName: AppInfo.name, settingsTitle: "Settings…",
@@ -247,6 +248,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let url = URL(string: "https://stevemanke.com/") { NSWorkspace.shared.open(url) }
     }
     @objc func showAbout() {
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         AppInfo.showAbout()
     }
